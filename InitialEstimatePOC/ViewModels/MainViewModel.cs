@@ -326,7 +326,6 @@ public partial class MainViewModel : ObservableObject
     /// Used to enable the Collaboration tab.
     /// </summary>
     public bool HasValidComponents => Components.Any(c =>
-        !string.IsNullOrWhiteSpace(c.RequirementId) &&
         c.ComponentType != ComponentType.None &&
         c.ChangeType != ChangeType.None &&
         c.Size != ComponentSize.None &&
@@ -352,8 +351,7 @@ public partial class MainViewModel : ObservableObject
 
     private void OnComponentRowPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(ComponentRowViewModel.RequirementId) ||
-            e.PropertyName == nameof(ComponentRowViewModel.ComponentType) ||
+        if (e.PropertyName == nameof(ComponentRowViewModel.ComponentType) ||
             e.PropertyName == nameof(ComponentRowViewModel.ChangeType) ||
             e.PropertyName == nameof(ComponentRowViewModel.Size) ||
             e.PropertyName == nameof(ComponentRowViewModel.Count))
@@ -739,10 +737,6 @@ public partial class MainViewModel : ObservableObject
             return "Description is required.";
         if (string.IsNullOrWhiteSpace(EstimatedBy))
             return "Estimated By is required.";
-        if (string.IsNullOrWhiteSpace(ReviewedBy))
-            return "Reviewed By is required.";
-        if (!Components.Any(c => c.ComponentType != ComponentType.None))
-            return "At least one component must be added before saving.";
 
         using var db = new EstimateDbContext();
         try { db.Database.EnsureCreated(); }

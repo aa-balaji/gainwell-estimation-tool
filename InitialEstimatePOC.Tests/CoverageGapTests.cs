@@ -317,32 +317,6 @@ public class CoverageGapTests
         Assert.Equal("Estimated By is required.", result);
     }
 
-    [Fact]
-    public void SaveProject_MissingReviewedBy_ReturnsError()
-    {
-        var vm = new MainViewModel();
-        vm.ProjectName = "Test";
-        vm.ChangeOrderId = "10004";
-        vm.ProjectDescription = "Desc";
-        vm.EstimatedBy = "Tester";
-        vm.ReviewedBy = "";
-        var result = vm.SaveProject();
-        Assert.Equal("Reviewed By is required.", result);
-    }
-
-    [Fact]
-    public void SaveProject_NoComponents_ReturnsError()
-    {
-        var vm = new MainViewModel();
-        vm.ProjectName = "Test";
-        vm.ChangeOrderId = "10004";
-        vm.ProjectDescription = "Desc";
-        vm.EstimatedBy = "Tester";
-        vm.ReviewedBy = "Reviewer";
-        var result = vm.SaveProject();
-        Assert.Equal("At least one component must be added before saving.", result);
-    }
-
     #endregion
 
     #region Adjusted Hours Trigger Recalculate

@@ -417,20 +417,6 @@ public class SeniorQAAuditTests
         Assert.Equal("CO / Defect # is required.", result);
     }
 
-    [Fact]
-    public void SaveProject_NoComponents_ReturnsError()
-    {
-        var vm = new MainViewModel();
-        vm.ProjectName = "Test";
-        vm.ChangeOrderId = "10123";
-        vm.ProjectDescription = "Test";
-        vm.EstimatedBy = "User";
-        vm.ReviewedBy = "Reviewer";
-
-        var result = vm.SaveProject();
-        Assert.Equal("At least one component must be added before saving.", result);
-    }
-
     #endregion
 
     #region === NEGATIVE PATH: Negative Adjustments ===
