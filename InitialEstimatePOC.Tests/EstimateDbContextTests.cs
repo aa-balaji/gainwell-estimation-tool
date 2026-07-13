@@ -100,7 +100,7 @@ public class EstimateDbContextTests : IDisposable
         var project = new ProjectEntity
         {
             ProjectName = "Test Project",
-            ChangeOrderId = "CO-001",
+            ChangeOrderId = "10001",
             ProjectDescription = "Description",
             PmEffortPercentage = 15m,
             TotalDevelopmentHours = 100m,
@@ -111,7 +111,7 @@ public class EstimateDbContextTests : IDisposable
         _db.SaveChanges();
 
         var loaded = _db.Projects.First(p => p.ProjectName == "Test Project");
-        Assert.Equal("CO-001", loaded.ChangeOrderId);
+        Assert.Equal("10001", loaded.ChangeOrderId);
         Assert.Equal(15m, loaded.PmEffortPercentage);
         Assert.Equal(200m, loaded.GrandTotalHours);
     }

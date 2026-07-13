@@ -33,7 +33,7 @@ public class ProjectPersistenceTests : IDisposable
 
     private void FillRequiredFields(MainViewModel vm)
     {
-        if (string.IsNullOrWhiteSpace(vm.ChangeOrderId)) vm.ChangeOrderId = "CO-TEST-001";
+        if (string.IsNullOrWhiteSpace(vm.ChangeOrderId)) vm.ChangeOrderId = "10005";
         if (string.IsNullOrWhiteSpace(vm.ProjectDescription)) vm.ProjectDescription = "Test description";
         if (string.IsNullOrWhiteSpace(vm.EstimatedBy)) vm.EstimatedBy = "Tester";
         if (string.IsNullOrWhiteSpace(vm.ReviewedBy)) vm.ReviewedBy = "Reviewer";
@@ -86,7 +86,7 @@ public class ProjectPersistenceTests : IDisposable
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Persistence Test";
-        vm.ChangeOrderId = "CO-123";
+        vm.ChangeOrderId = "10123";
         vm.ProjectDescription = "A test project";
         FillRequiredFields(vm);
 
@@ -101,7 +101,7 @@ public class ProjectPersistenceTests : IDisposable
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Component Test";
-        vm.ChangeOrderId = "CO-TEST";
+        vm.ChangeOrderId = "10006";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -130,18 +130,18 @@ public class ProjectPersistenceTests : IDisposable
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Update Test";
-        vm.ChangeOrderId = "CO-001";
+        vm.ChangeOrderId = "10001";
         FillRequiredFields(vm);
         vm.SaveProject();
 
         // Change and save again
-        vm.ChangeOrderId = "CO-002";
+        vm.ChangeOrderId = "10007";
         vm.SaveProject();
 
         var projects = MainViewModel.GetAllProjects();
         var matches = projects.Where(p => p.ProjectName == "Update Test").ToList();
         Assert.Single(matches);
-        Assert.Equal("CO-002", matches[0].ChangeOrderId);
+        Assert.Equal("10007", matches[0].ChangeOrderId);
     }
 
     [Fact]
@@ -155,7 +155,7 @@ public class ProjectPersistenceTests : IDisposable
         // Same name from another vm instance = should update (not duplicate)
         var vm2 = new MainViewModel();
         vm2.ProjectName = "Unique Project";
-        vm2.ChangeOrderId = "NEW-CO";
+        vm2.ChangeOrderId = "10008";
         FillRequiredFields(vm2);
         vm2.SaveProject();
 
@@ -246,7 +246,7 @@ public class ProjectPersistenceTests : IDisposable
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Multi Component";
-        vm.ChangeOrderId = "CO-TEST";
+        vm.ChangeOrderId = "10006";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -296,7 +296,7 @@ public class ProjectPersistenceTests : IDisposable
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Load CO Test";
-        vm.ChangeOrderId = "CO-999";
+        vm.ChangeOrderId = "10999";
         FillRequiredFields(vm);
         vm.SaveProject();
 
@@ -304,7 +304,7 @@ public class ProjectPersistenceTests : IDisposable
         var projects = MainViewModel.GetAllProjects();
         vm2.LoadProject(projects.First(p => p.ProjectName == "Load CO Test"));
 
-        Assert.Equal("CO-999", vm2.ChangeOrderId);
+        Assert.Equal("10999", vm2.ChangeOrderId);
     }
 
     [Fact]
@@ -344,7 +344,7 @@ public class ProjectPersistenceTests : IDisposable
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Load Components Test";
-        vm.ChangeOrderId = "CO-TEST";
+        vm.ChangeOrderId = "10006";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -438,7 +438,7 @@ public class ProjectPersistenceTests : IDisposable
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Load BaseHrs Test";
-        vm.ChangeOrderId = "CO-TEST";
+        vm.ChangeOrderId = "10006";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -561,7 +561,7 @@ public class ProjectPersistenceTests : IDisposable
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Enum String Test";
-        vm.ChangeOrderId = "CO-TEST";
+        vm.ChangeOrderId = "10006";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";

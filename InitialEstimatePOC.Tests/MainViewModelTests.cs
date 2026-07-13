@@ -364,7 +364,7 @@ public class MainViewModelTests
     {
         var vm = CreateVm();
         vm.ProjectName = "Test Project";
-        vm.ChangeOrderId = "CO-001";
+        vm.ChangeOrderId = "10001";
         vm.ProjectDescription = "Some description";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -477,8 +477,8 @@ public class MainViewModelTests
     public void ChangeOrderId_CanBeSet()
     {
         var vm = CreateVm();
-        vm.ChangeOrderId = "CO-2024-001";
-        Assert.Equal("CO-2024-001", vm.ChangeOrderId);
+        vm.ChangeOrderId = "20241";
+        Assert.Equal("20241", vm.ChangeOrderId);
     }
 
     [Fact]

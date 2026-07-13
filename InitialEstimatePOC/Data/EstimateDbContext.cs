@@ -15,7 +15,10 @@ public class EstimateDbContext : DbContext
 
     public EstimateDbContext()
     {
-        var folder = AppDomain.CurrentDomain.BaseDirectory;
+        var folder = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Gainwell", "EstimationTool");
+        Directory.CreateDirectory(folder);
         _dbPath = Path.Combine(folder, "estimates.db");
     }
 

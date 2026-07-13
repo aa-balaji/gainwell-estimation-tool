@@ -261,12 +261,45 @@ public class CoverageGapTests
         Assert.Equal("CO / Defect # is required.", result);
     }
 
+    [Theory]
+    [InlineData("CO-001")]
+    [InlineData("12")]
+    [InlineData("123456")]
+    [InlineData("1234 56")]
+    [InlineData("ABCDE")]
+    [InlineData("12345-678")]
+    public void SaveProject_InvalidChangeOrderFormat_ReturnsError(string badId)
+    {
+        var vm = new MainViewModel();
+        vm.ProjectName = "Test";
+        vm.ChangeOrderId = badId;
+        var result = vm.SaveProject();
+        Assert.Equal("CO / Defect # must be in 99999 or 99999 999 format.", result);
+    }
+
+    [Theory]
+    [InlineData("12345")]
+    [InlineData("99999")]
+    [InlineData("12345 678")]
+    [InlineData("00001 001")]
+    public void SaveProject_ValidChangeOrderFormat_PassesValidation(string goodId)
+    {
+        var vm = new MainViewModel();
+        vm.ProjectName = "Test";
+        vm.ChangeOrderId = goodId;
+        vm.ProjectDescription = "desc";
+        vm.EstimatedBy = "user";
+        // Should NOT fail on CO format — may fail on other validation (e.g. ReviewedBy) or succeed
+        var result = vm.SaveProject();
+        Assert.NotEqual("CO / Defect # must be in 99999 or 99999 999 format.", result);
+    }
+
     [Fact]
     public void SaveProject_MissingDescription_ReturnsError()
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Test";
-        vm.ChangeOrderId = "CO-1";
+        vm.ChangeOrderId = "10004";
         vm.ProjectDescription = "";
         var result = vm.SaveProject();
         Assert.Equal("Description is required.", result);
@@ -277,7 +310,7 @@ public class CoverageGapTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Test";
-        vm.ChangeOrderId = "CO-1";
+        vm.ChangeOrderId = "10004";
         vm.ProjectDescription = "Desc";
         vm.EstimatedBy = "";
         var result = vm.SaveProject();
@@ -289,7 +322,7 @@ public class CoverageGapTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Test";
-        vm.ChangeOrderId = "CO-1";
+        vm.ChangeOrderId = "10004";
         vm.ProjectDescription = "Desc";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "";
@@ -302,7 +335,7 @@ public class CoverageGapTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Test";
-        vm.ChangeOrderId = "CO-1";
+        vm.ChangeOrderId = "10004";
         vm.ProjectDescription = "Desc";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";

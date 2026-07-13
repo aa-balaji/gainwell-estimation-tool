@@ -140,7 +140,7 @@ public class PersistenceRoundTripTests
         var entity = new ProjectEntity
         {
             ProjectName = "Claims Processing",
-            ChangeOrderId = "CO-2024-001",
+            ChangeOrderId = "20241",
             ProjectDescription = "Upgrade claims module",
             EstimatedBy = "John Smith",
             ReviewedBy = "Jane Doe",
@@ -152,7 +152,7 @@ public class PersistenceRoundTripTests
         vm.LoadProject(entity);
 
         Assert.Equal("Claims Processing", vm.ProjectName);
-        Assert.Equal("CO-2024-001", vm.ChangeOrderId);
+        Assert.Equal("20241", vm.ChangeOrderId);
         Assert.Equal("Upgrade claims module", vm.ProjectDescription);
         Assert.Equal("John Smith", vm.EstimatedBy);
         Assert.Equal("Jane Doe", vm.ReviewedBy);
@@ -405,7 +405,7 @@ public class PersistenceRoundTripTests
     {
         var vm = CreateVm();
         vm.ProjectName = "Valid Project Name";
-        vm.ChangeOrderId = "CO-001";
+        vm.ChangeOrderId = "10001";
         vm.ProjectDescription = "Test desc";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -423,7 +423,7 @@ public class PersistenceRoundTripTests
         // Save two projects
         var vm1 = CreateVm();
         vm1.ProjectName = $"Project A {Guid.NewGuid():N}";
-        vm1.ChangeOrderId = "CO-A";
+        vm1.ChangeOrderId = "10002";
         vm1.ProjectDescription = "Desc A";
         vm1.EstimatedBy = "Tester";
         vm1.ReviewedBy = "Reviewer";
@@ -432,7 +432,7 @@ public class PersistenceRoundTripTests
 
         var vm2 = CreateVm();
         vm2.ProjectName = $"Project B {Guid.NewGuid():N}";
-        vm2.ChangeOrderId = "CO-B";
+        vm2.ChangeOrderId = "10003";
         vm2.ProjectDescription = "Desc B";
         vm2.EstimatedBy = "Tester";
         vm2.ReviewedBy = "Reviewer";

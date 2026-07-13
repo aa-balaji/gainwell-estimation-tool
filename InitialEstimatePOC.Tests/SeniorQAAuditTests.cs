@@ -394,7 +394,7 @@ public class SeniorQAAuditTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "";
-        vm.ChangeOrderId = "CO-123";
+        vm.ChangeOrderId = "10123";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "User";
         vm.ReviewedBy = "Reviewer";
@@ -422,7 +422,7 @@ public class SeniorQAAuditTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Test";
-        vm.ChangeOrderId = "CO-123";
+        vm.ChangeOrderId = "10123";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "User";
         vm.ReviewedBy = "Reviewer";

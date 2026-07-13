@@ -397,11 +397,12 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="CO / Defect #" Style="{StaticResource FieldLabel}" />
                         <TextBlock Style="{StaticResource HelpIcon}" 
-                                   ToolTip="The Change Order or Defect ID from your tracking system (ServiceNow, JIRA, etc.). Links this estimate to the formal request." />
+                                   ToolTip="The Change Order or Defect number. Must be 5 digits (99999) or 5+3 digits (99999 999). Works for COs, ANs, DFs, etc." />
                     </StackPanel>
                     <TextBox Text="{Binding ChangeOrderId, UpdateSourceTrigger=PropertyChanged}" 
                              Padding="8,6" FontSize="13"
-                             ToolTip="Example: 'CO-2026-0456' or 'DEF-12345'" />
+                             MaxLength="9"
+                             ToolTip="Format: 99999 or 99999 999" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Margin="0,0,12,0">

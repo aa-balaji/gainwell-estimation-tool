@@ -215,7 +215,7 @@ public class NegativeBoundaryTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "BackwardCompat Test";
-        vm.ChangeOrderId = "CO-1";
+        vm.ChangeOrderId = "10004";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -247,7 +247,7 @@ public class NegativeBoundaryTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Prefer Dev Test";
-        vm.ChangeOrderId = "CO-1";
+        vm.ChangeOrderId = "10004";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -278,7 +278,7 @@ public class NegativeBoundaryTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "No Collab Test";
-        vm.ChangeOrderId = "CO-1";
+        vm.ChangeOrderId = "10004";
         vm.ProjectDescription = "Test";
         vm.EstimatedBy = "Tester";
         vm.ReviewedBy = "Reviewer";
@@ -311,7 +311,7 @@ public class NegativeBoundaryTests
         var entity = new ProjectEntity
         {
             ProjectName = "Invalid Collab Type",
-            ChangeOrderId = "CO-1",
+            ChangeOrderId = "10004",
             ProjectDescription = "Test",
             EstimatedBy = "Tester",
             ReviewedBy = "Reviewer",
@@ -697,7 +697,7 @@ public class NegativeBoundaryTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "All Adjusted Test";
-        vm.ChangeOrderId = "CO-ADJ";
+        vm.ChangeOrderId = "10009";
         vm.ProjectDescription = "Test all adjusted";
         vm.EstimatedBy = "QA";
         vm.ReviewedBy = "QA Lead";
@@ -753,7 +753,7 @@ public class NegativeBoundaryTests
     {
         var vm = new MainViewModel();
         vm.ProjectName = "Collab RoundTrip";
-        vm.ChangeOrderId = "CO-COL";
+        vm.ChangeOrderId = "10010";
         vm.ProjectDescription = "Test collab round trip";
         vm.EstimatedBy = "QA";
         vm.ReviewedBy = "QA Lead";
