@@ -90,9 +90,9 @@ public static class ProjectMapper
         vm.ReviewedBy = entity.ReviewedBy ?? string.Empty;
         vm.PmEffortPercentage = entity.PmEffortPercentage;
 
-        // Per-task adjusted hours (Initial Estimate's own fields — don't read BaAdjustedHours which Detailed Estimate owns)
+        // Per-task adjusted hours (Initial Estimate's own fields — backward compat fallbacks for old DB format)
         vm.DevelopmentAdjustedHours = entity.DevelopmentAdjustedHours != 0 ? entity.DevelopmentAdjustedHours : entity.SeAdjustedHours;
-        vm.AnalysisAdjustedHours = entity.AnalysisAdjustedHours;
+        vm.AnalysisAdjustedHours = entity.AnalysisAdjustedHours != 0 ? entity.AnalysisAdjustedHours : entity.BaAdjustedHours;
         vm.BusinessDesignAdjustedHours = entity.BusinessDesignAdjustedHours;
         vm.SystemTestingAdjustedHours = entity.SystemTestingAdjustedHours;
         vm.PromotionAdjustedHours = entity.PromotionAdjustedHours;
