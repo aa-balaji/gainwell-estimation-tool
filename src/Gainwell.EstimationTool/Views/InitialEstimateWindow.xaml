@@ -186,6 +186,86 @@
             </Border>
         </Grid>
 
+        <!-- ═══════════ SAVE SUCCESS OVERLAY ═══════════ -->
+        <Grid x:Name="SaveSuccessOverlay" Grid.Row="0" Grid.RowSpan="5" Panel.ZIndex="100"
+              Visibility="Collapsed" Background="#60000000">
+            <Border Background="White" CornerRadius="12" Padding="0"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    MinWidth="380" MaxWidth="480">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="32" Opacity="0.25" ShadowDepth="10" Direction="270" />
+                </Border.Effect>
+                <StackPanel>
+                    <Border Background="#2F855A" CornerRadius="12,12,0,0" Padding="24,16">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="✓" FontSize="20" Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <TextBlock Text="Project Saved Successfully!" FontSize="15" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Margin="24,16,24,8">
+                        <TextBlock x:Name="SaveSuccessMessage" FontSize="13" Foreground="#2D3748" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Border Padding="24,12,24,20">
+                        <Button Content="OK" HorizontalAlignment="Right" MinWidth="100" Padding="16,8"
+                                FontSize="13" FontWeight="SemiBold"
+                                Background="#2F855A" Foreground="White"
+                                BorderThickness="0" Cursor="Hand"
+                                Click="OnSaveSuccessDismiss">
+                            <Button.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="6"/></Style>
+                            </Button.Resources>
+                        </Button>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ═══════════ VALIDATION ERROR OVERLAY ═══════════ -->
+        <Grid x:Name="ValidationErrorOverlay" Grid.Row="0" Grid.RowSpan="5" Panel.ZIndex="100"
+              Visibility="Collapsed" Background="#60000000">
+            <Border Background="White" CornerRadius="12" Padding="0"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    MinWidth="420" MaxWidth="560">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="32" Opacity="0.25" ShadowDepth="10" Direction="270" />
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Red header -->
+                    <Border Background="#C53030" CornerRadius="12,12,0,0" Padding="24,16">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚠" FontSize="20" Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <TextBlock Text="Please fix the following errors" FontSize="15" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <!-- Error list -->
+                    <StackPanel Margin="24,20,24,8">
+                        <ItemsControl x:Name="ValidationErrorList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,4">
+                                        <Ellipse Width="6" Height="6" Fill="#C53030" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                        <TextBlock Text="{Binding}" FontSize="13" Foreground="#2D3748" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <!-- OK button -->
+                    <Border Padding="24,12,24,20">
+                        <Button Content="OK" HorizontalAlignment="Right" MinWidth="100" Padding="16,8"
+                                FontSize="13" FontWeight="SemiBold"
+                                Background="#C53030" Foreground="White"
+                                BorderThickness="0" Cursor="Hand"
+                                Click="OnValidationErrorDismiss">
+                            <Button.Resources>
+                                <Style TargetType="Border"><Setter Property="CornerRadius" Value="6"/></Style>
+                            </Button.Resources>
+                        </Button>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
         <!-- ═══════════ HEADER BANNER ═══════════ -->
         <Border Grid.Row="0" Padding="24,16" Margin="8,8,8,0" CornerRadius="8,8,0,0">
             <Border.Background>
@@ -304,7 +384,7 @@
                         <TextBlock Style="{StaticResource HelpIcon}" 
                                    ToolTip="Enter the project or initiative name. This uniquely identifies the estimate and is used for saving/loading." />
                     </StackPanel>
-                    <TextBox Text="{Binding ProjectName, UpdateSourceTrigger=PropertyChanged}" 
+                    <TextBox x:Name="ProjectNameTextBox" Text="{Binding ProjectName, UpdateSourceTrigger=PropertyChanged}" 
                              Padding="8,6" FontSize="13" 
                              ToolTip="Example: 'Claims Processing Upgrade Phase 2'" />
                 </StackPanel>
@@ -315,7 +395,7 @@
                         <TextBlock Style="{StaticResource HelpIcon}" 
                                    ToolTip="The Change Order or Defect ID from your tracking system (ServiceNow, JIRA, etc.). Links this estimate to the formal request." />
                     </StackPanel>
-                    <TextBox Text="{Binding ChangeOrderId, UpdateSourceTrigger=PropertyChanged}" 
+                    <TextBox x:Name="ChangeOrderIdTextBox" Text="{Binding ChangeOrderId, UpdateSourceTrigger=PropertyChanged}" 
                              Padding="8,6" FontSize="13"
                              ToolTip="Example: 'CO-2026-0456' or 'DEF-12345'" />
                 </StackPanel>
@@ -326,7 +406,7 @@
                         <TextBlock Style="{StaticResource HelpIcon}" 
                                    ToolTip="Brief description of the project scope. What is being built or changed?" />
                     </StackPanel>
-                    <TextBox Text="{Binding ProjectDescription, UpdateSourceTrigger=PropertyChanged}" 
+                    <TextBox x:Name="ProjectDescriptionTextBox" Text="{Binding ProjectDescription, UpdateSourceTrigger=PropertyChanged}" 
                              Padding="8,6" FontSize="13"
                              ToolTip="Example: 'Add new payment validation rules for claims over $10K'" />
                 </StackPanel>
@@ -337,8 +417,9 @@
                         <TextBlock Style="{StaticResource HelpIcon}" 
                                    ToolTip="Person who prepared this estimate." />
                     </StackPanel>
-                    <TextBox Text="{Binding EstimatedBy, UpdateSourceTrigger=PropertyChanged}" 
-                             Padding="8,6" FontSize="13" />
+                    <TextBox x:Name="EstimatedByTextBox" Text="{Binding EstimatedBy, UpdateSourceTrigger=PropertyChanged}"
+                             Padding="8,6" FontSize="13" Tag="text"
+                             ToolTip="{Binding EstimatedBy}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="4">
@@ -481,7 +562,13 @@
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTemplateColumn Header="Component Type" Width="220">
+                                    <DataGridTemplateColumn Width="220">
+                                        <DataGridTemplateColumn.Header>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Component Type" />
+                                                <TextBlock Text=" *" Foreground="#C53030" FontWeight="Bold" />
+                                            </StackPanel>
+                                        </DataGridTemplateColumn.Header>
                                         <DataGridTemplateColumn.HeaderStyle>
                                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
                                                 <Setter Property="ToolTip" Value="What kind of software artifact:&#x0a;• PowerBuilder Windows — PowerBuilder desktop screens&#x0a;• Reports — Crystal/SSRS reports&#x0a;• Programs/DB Stored Procedures — Backend logic, batch jobs&#x0a;• Support Modules/JOB/JIL — Utility/shared libraries&#x0a;• DB Manipulation (SQL, PL/SQL, etc.) — Data migration scripts&#x0a;• Database Review — Schema analysis (fixed hours)&#x0a;• Webpage (Includes UI, Portal &amp; Intranet) — Web UI pages&#x0a;• K2 Workflow — K2 process definitions&#x0a;• K2 Smart Form — K2 electronic forms&#x0a;• Test Automation Suites (UFT) — Automated test scripts&#x0a;• MISC (Server Setup, Webserver Setup, Software Installation, etc.) — Anything not covered above" />
@@ -507,7 +594,7 @@
                                         </DataGridTemplateColumn.CellEditingTemplate>
                                     </DataGridTemplateColumn>
 
-                                    <DataGridTextColumn Header="Description (optional)" Binding="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Width="*">
+                                    <DataGridTextColumn Header="Description (optional)" Binding="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Width="1*">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
                                                 <Setter Property="ToolTip" Value="Brief description of what this component does. Example: 'Customer search screen with filters'" />
@@ -515,7 +602,13 @@
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTemplateColumn Header="New/Change" Width="85">
+                                    <DataGridTemplateColumn Width="85">
+                                        <DataGridTemplateColumn.Header>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="New/Change" />
+                                                <TextBlock Text=" *" Foreground="#C53030" FontWeight="Bold" />
+                                            </StackPanel>
+                                        </DataGridTemplateColumn.Header>
                                         <DataGridTemplateColumn.HeaderStyle>
                                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
                                                 <Setter Property="ToolTip" Value="New = building from scratch (full hours)&#x0a;Change = modifying existing component (~75-80% of New hours)" />
@@ -541,7 +634,13 @@
                                         </DataGridTemplateColumn.CellEditingTemplate>
                                     </DataGridTemplateColumn>
 
-                                    <DataGridTemplateColumn Header="Size" Width="75">
+                                    <DataGridTemplateColumn Width="75">
+                                        <DataGridTemplateColumn.Header>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Size" />
+                                                <TextBlock Text=" *" Foreground="#C53030" FontWeight="Bold" />
+                                            </StackPanel>
+                                        </DataGridTemplateColumn.Header>
                                         <DataGridTemplateColumn.HeaderStyle>
                                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
                                                 <Setter Property="ToolTip" Value="Complexity of this component:&#x0a;• Small — Simple, few fields, straightforward (1-3 days)&#x0a;• Medium — Moderate complexity, business rules (3-10 days)&#x0a;• Large — Complex logic, many integrations (10+ days)&#x0a;&#x0a;Note: This is inherent complexity, not project size." />
@@ -567,7 +666,13 @@
                                         </DataGridTemplateColumn.CellEditingTemplate>
                                     </DataGridTemplateColumn>
 
-                                    <DataGridTextColumn Header="Count" Binding="{Binding Count, UpdateSourceTrigger=PropertyChanged}" Width="55">
+                                    <DataGridTextColumn Binding="{Binding Count, UpdateSourceTrigger=PropertyChanged}" Width="55">
+                                        <DataGridTextColumn.Header>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Count" />
+                                                <TextBlock Text=" *" Foreground="#C53030" FontWeight="Bold" />
+                                            </StackPanel>
+                                        </DataGridTextColumn.Header>
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
                                                 <Setter Property="ToolTip" Value="How many of this exact Type + Size + Change Type combination. Example: 3 small new reports." />
@@ -591,7 +696,7 @@
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTemplateColumn Header="Notes" Width="120">
+                                    <DataGridTemplateColumn Header="Notes" Width="1.5*">
                                         <DataGridTemplateColumn.HeaderStyle>
                                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
                                                 <Setter Property="ToolTip" Value="Optional notes/assumptions for this specific component. Useful for audit trail and reviewer context." />
@@ -633,8 +738,19 @@
                 </TabItem>
 
                 <!-- ══ TAB 2: Collaboration / Quality ══ -->
-                <TabItem Header="🤝 Collaboration" IsEnabled="{Binding HasValidComponents}"
-                         ToolTip="Add at least one component in the Components tab to enable Collaboration.">
+                <TabItem Header="🤝 Collaboration" IsEnabled="{Binding HasValidComponents}">
+                    <TabItem.Style>
+                        <Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
+                            <Setter Property="ToolTip" Value="Capture time spent in meetings, reviews, and coordination activities for this project." />
+                            <Style.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="ToolTip"
+                                            Value="To enable this tab, add at least one component row with all required fields filled:&#x0a;  • Component Type selected&#x0a;  • New / Change selected&#x0a;  • Size selected&#x0a;  • Count &gt; 0" />
+                                    <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TabItem.Style>
                     <Border Style="{StaticResource CardBorder}" Margin="0">
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
@@ -858,8 +974,19 @@
                 </TabItem>
 
                 <!-- ══ TAB 3: Adjusted Hours & Assumptions ══ -->
-                <TabItem Header="📝 Adjustments &amp; Assumptions" IsEnabled="{Binding HasValidComponents}"
-                         ToolTip="Add at least one component in the Components tab to enable Adjustments.">
+                <TabItem Header="📝 Adjustments &amp; Assumptions" IsEnabled="{Binding HasValidComponents}">
+                    <TabItem.Style>
+                        <Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
+                            <Setter Property="ToolTip" Value="Review and adjust calculated hours per task type, and document your estimation assumptions." />
+                            <Style.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="ToolTip"
+                                            Value="To enable this tab, add at least one component row with all required fields filled:&#x0a;  • Component Type selected&#x0a;  • New / Change selected&#x0a;  • Size selected&#x0a;  • Count &gt; 0" />
+                                    <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TabItem.Style>
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                             <!-- Adjusted Hours Breakdown Card -->

@@ -1,5 +1,8 @@
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using Microsoft.EntityFrameworkCore;
 using Gainwell.EstimationTool.Data;
 using Gainwell.EstimationTool.Models;
@@ -136,16 +139,10 @@ public partial class WelcomeWindow : Window
 
     private void OnInitialEstimateClick(object sender, RoutedEventArgs e)
     {
+        if (ShowValidationOverlayIfNeeded()) return;
         var projectName = ProjectNameTextBox.Text.Trim();
         var changeOrder = ChangeOrderTextBox.Text.Trim();
         var description = DescriptionTextBox.Text.Trim();
-
-        if (string.IsNullOrWhiteSpace(projectName))
-        {
-            MessageBox.Show("Please enter a Project Name.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
-            ProjectNameTextBox.Focus();
-            return;
-        }
 
         var mainWindow = new InitialEstimateWindow();
         mainWindow.Width = EstimateNavigator.WindowWidth;
@@ -173,15 +170,9 @@ public partial class WelcomeWindow : Window
 
     private void OnDetailedEstimateClick(object sender, RoutedEventArgs e)
     {
+        if (ShowValidationOverlayIfNeeded()) return;
         var projectName = ProjectNameTextBox.Text.Trim();
         var changeOrder = ChangeOrderTextBox.Text.Trim();
-
-        if (string.IsNullOrWhiteSpace(projectName))
-        {
-            MessageBox.Show("Please enter a Project Name.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
-            ProjectNameTextBox.Focus();
-            return;
-        }
 
         ProjectEntity project;
         if (_selectedProject != null)
@@ -220,23 +211,9 @@ public partial class WelcomeWindow : Window
 
     private void OnFinalEstimateClick(object sender, RoutedEventArgs e)
     {
+        if (ShowValidationOverlayIfNeeded()) return;
         var projectName = ProjectNameTextBox.Text.Trim();
         var changeOrder = ChangeOrderTextBox.Text.Trim();
-
-        if (string.IsNullOrWhiteSpace(projectName))
-        {
-            MessageBox.Show("Please enter a Project Name.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
-            ProjectNameTextBox.Focus();
-            return;
-        }
-
-        if (string.IsNullOrWhiteSpace(changeOrder))
-        {
-            MessageBox.Show("Please enter a CO / Defect #.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
-            ChangeOrderTextBox.Focus();
-            return;
-        }
-
         var description = DescriptionTextBox.Text.Trim();
 
         // Launch Final Estimate via the Initial Estimate window (which holds the data)
@@ -267,6 +244,53 @@ public partial class WelcomeWindow : Window
         mainWindow.Show();
         EstimateNavigator.SwitchToFinalEstimate(mainWindow);
         Close();
+    }
+
+    // ═══════════ VALIDATION OVERLAY ═══════════
+
+    /// <summary>Validates required fields. Shows overlay + red borders if invalid. Returns true if validation failed.</summary>
+    private bool ShowValidationOverlayIfNeeded()
+    {
+        var errors = new List<string>();
+        if (string.IsNullOrWhiteSpace(ProjectNameTextBox.Text))
+            errors.Add("Project Name is required.");
+        if (string.IsNullOrWhiteSpace(ChangeOrderTextBox.Text))
+            errors.Add("Change Order / Defect # is required.");
+        else if (!Regex.IsMatch(ChangeOrderTextBox.Text.Trim(), @"^\d{5}( \d{3})?$"))
+            errors.Add("Change Order / Defect # must be in 99999 or 99999 999 format.");
+
+        if (errors.Count == 0)
+        {
+            ClearValidationHighlights();
+            return false;
+        }
+
+        var errorBrush  = new SolidColorBrush(Color.FromRgb(197, 48, 48));
+        var normalBrush = new SolidColorBrush(Color.FromRgb(209, 213, 219));
+        ProjectNameTextBox.BorderBrush      = string.IsNullOrWhiteSpace(ProjectNameTextBox.Text)  ? errorBrush : normalBrush;
+        ProjectNameTextBox.BorderThickness  = string.IsNullOrWhiteSpace(ProjectNameTextBox.Text)  ? new Thickness(2) : new Thickness(1);
+        bool coInvalid = string.IsNullOrWhiteSpace(ChangeOrderTextBox.Text)
+                      || !Regex.IsMatch(ChangeOrderTextBox.Text.Trim(), @"^\d{5}( \d{3})?$");
+        ChangeOrderTextBox.BorderBrush      = coInvalid ? errorBrush : normalBrush;
+        ChangeOrderTextBox.BorderThickness  = coInvalid ? new Thickness(2) : new Thickness(1);
+
+        ValidationErrorList.ItemsSource = errors;
+        ValidationErrorOverlay.Visibility = Visibility.Visible;
+        return true;
+    }
+
+    private void OnValidationErrorDismiss(object sender, RoutedEventArgs e)
+    {
+        ValidationErrorOverlay.Visibility = Visibility.Collapsed;
+    }
+
+    private void ClearValidationHighlights()
+    {
+        var normal = new SolidColorBrush(Color.FromRgb(209, 213, 219));
+        ProjectNameTextBox.BorderBrush     = normal;
+        ProjectNameTextBox.BorderThickness = new Thickness(1);
+        ChangeOrderTextBox.BorderBrush     = normal;
+        ChangeOrderTextBox.BorderThickness = new Thickness(1);
     }
 
     private void OnHistoryClick(object sender, RoutedEventArgs e)

@@ -355,12 +355,37 @@ public partial class InitialEstimateWindow : Window
 
     private void OnDetailedTabClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
     {
+        if (ShowValidationOverlayIfNeeded()) return;
         EstimateNavigator.SwitchToDetailedEstimate(this);
     }
 
     private void OnFinalTabClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
     {
+        if (ShowValidationOverlayIfNeeded()) return;
         EstimateNavigator.SwitchToFinalEstimate(this);
+    }
+
+    /// <summary>Validates required header fields. If any are missing, highlights them and shows the overlay. Returns true if validation failed.</summary>
+    private bool ShowValidationOverlayIfNeeded()
+    {
+        if (DataContext is not InitialEstimateViewModel vm) return false;
+        var errors = vm.ValidateAll();
+        if (errors.Count == 0) return false;
+
+        var errorBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#C53030")!);
+        var normalBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#D1D5DB")!);
+        ProjectNameTextBox.BorderBrush             = string.IsNullOrWhiteSpace(vm.ProjectName)        ? errorBrush : normalBrush;
+        ProjectNameTextBox.BorderThickness          = string.IsNullOrWhiteSpace(vm.ProjectName)        ? new Thickness(2) : new Thickness(1);
+        ChangeOrderIdTextBox.BorderBrush            = string.IsNullOrWhiteSpace(vm.ChangeOrderId)      ? errorBrush : normalBrush;
+        ChangeOrderIdTextBox.BorderThickness        = string.IsNullOrWhiteSpace(vm.ChangeOrderId)      ? new Thickness(2) : new Thickness(1);
+        ProjectDescriptionTextBox.BorderBrush       = string.IsNullOrWhiteSpace(vm.ProjectDescription) ? errorBrush : normalBrush;
+        ProjectDescriptionTextBox.BorderThickness   = string.IsNullOrWhiteSpace(vm.ProjectDescription) ? new Thickness(2) : new Thickness(1);
+        EstimatedByTextBox.BorderBrush              = string.IsNullOrWhiteSpace(vm.EstimatedBy)        ? errorBrush : normalBrush;
+        EstimatedByTextBox.BorderThickness          = string.IsNullOrWhiteSpace(vm.EstimatedBy)        ? new Thickness(2) : new Thickness(1);
+
+        ValidationErrorList.ItemsSource = errors;
+        ValidationErrorOverlay.Visibility = Visibility.Visible;
+        return true;
     }
 
     private void OnSettingsClick(object sender, RoutedEventArgs e)
@@ -373,14 +398,41 @@ public partial class InitialEstimateWindow : Window
 
     private void PerformSave()
     {
-        if (DataContext is InitialEstimateViewModel vm)
+        if (DataContext is not InitialEstimateViewModel vm) return;
+        if (ShowValidationOverlayIfNeeded()) return;
+
+        // All valid — clear any lingering red borders and save
+        ClearValidationHighlights();
+        var result = vm.SaveProject();
+        if (result == null)
         {
-            var result = vm.SaveProject();
-            if (result != null)
-                ShowToast(result, true);
-            else
-                ShowToast("Project saved successfully!", false);
+            SaveSuccessMessage.Text = $"Project \"{vm.ProjectName}\" has been saved.";
+            SaveSuccessOverlay.Visibility = Visibility.Visible;
         }
+    }
+
+    private void OnSaveSuccessDismiss(object sender, RoutedEventArgs e)
+    {
+        SaveSuccessOverlay.Visibility = Visibility.Collapsed;
+    }
+
+    private void OnValidationErrorDismiss(object sender, RoutedEventArgs e)
+    {
+        ValidationErrorOverlay.Visibility = Visibility.Collapsed;
+    }
+
+    private void ClearValidationHighlights()
+    {
+        var normalBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#D1D5DB")!);
+        var normalThickness = new Thickness(1);
+        ProjectNameTextBox.BorderBrush            = normalBrush;
+        ProjectNameTextBox.BorderThickness         = normalThickness;
+        ChangeOrderIdTextBox.BorderBrush           = normalBrush;
+        ChangeOrderIdTextBox.BorderThickness       = normalThickness;
+        ProjectDescriptionTextBox.BorderBrush      = normalBrush;
+        ProjectDescriptionTextBox.BorderThickness  = normalThickness;
+        EstimatedByTextBox.BorderBrush             = normalBrush;
+        EstimatedByTextBox.BorderThickness         = normalThickness;
     }
 
     private void OnHistoryClick(object sender, RoutedEventArgs e)

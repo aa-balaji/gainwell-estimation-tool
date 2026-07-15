@@ -25,7 +25,7 @@ public partial class InitialEstimateViewModel : ObservableObject
     private string _projectDescription = string.Empty;
 
     [ObservableProperty]
-    private string _estimatedBy = Environment.UserName;
+    private string _estimatedBy = string.Empty;
 
     [ObservableProperty]
     private string _reviewedBy = string.Empty;
@@ -674,18 +674,28 @@ public partial class InitialEstimateViewModel : ObservableObject
     public static decimal RoundUp(decimal value) => CalculationEngine.RoundUp(value);
 
     // === Persistence ===
+
+    /// <summary>Returns all validation errors as a list. Empty list = valid.</summary>
+    public List<string> ValidateAll()
+    {
+        var errors = new List<string>();
+        if (string.IsNullOrWhiteSpace(ProjectName))
+            errors.Add("Project Name is required.");
+        if (string.IsNullOrWhiteSpace(ChangeOrderId))
+            errors.Add("CO / Defect # is required.");
+        else if (!Regex.IsMatch(ChangeOrderId.Trim(), @"^\d{5}( \d{3})?$"))
+            errors.Add("CO / Defect # must be in 99999 or 99999 999 format.");
+        if (string.IsNullOrWhiteSpace(ProjectDescription))
+            errors.Add("Description is required.");
+        if (string.IsNullOrWhiteSpace(EstimatedBy))
+            errors.Add("Estimated By is required.");
+        return errors;
+    }
+
     public string? SaveProject()
     {
-        if (string.IsNullOrWhiteSpace(ProjectName))
-            return "Project Name is required.";
-        if (string.IsNullOrWhiteSpace(ChangeOrderId))
-            return "CO / Defect # is required.";
-        if (!Regex.IsMatch(ChangeOrderId.Trim(), @"^\d{5}( \d{3})?$"))
-            return "CO / Defect # must be in 99999 or 99999 999 format.";
-        if (string.IsNullOrWhiteSpace(ProjectDescription))
-            return "Description is required.";
-        if (string.IsNullOrWhiteSpace(EstimatedBy))
-            return "Estimated By is required.";
+        var errors = ValidateAll();
+        if (errors.Count > 0) return errors[0];
 
         using var db = new EstimateDbContext();
         db.EnsureSchema();

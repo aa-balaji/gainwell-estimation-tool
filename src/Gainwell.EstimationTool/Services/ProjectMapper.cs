@@ -86,7 +86,7 @@ public static class ProjectMapper
         vm.ProjectName = entity.ProjectName;
         vm.ChangeOrderId = entity.ChangeOrderId;
         vm.ProjectDescription = entity.ProjectDescription;
-        vm.EstimatedBy = !string.IsNullOrWhiteSpace(entity.EstimatedBy) ? entity.EstimatedBy : Environment.UserName;
+        vm.EstimatedBy = entity.EstimatedBy ?? string.Empty;
         vm.ReviewedBy = entity.ReviewedBy ?? string.Empty;
         vm.PmEffortPercentage = entity.PmEffortPercentage;
 

@@ -2149,10 +2149,10 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Section 7: Additional Hours Notes -->
+                            <!-- Section 7: General Notes -->
                             <Border Style="{StaticResource CardBorder}">
                                 <StackPanel>
-                                    <TextBlock Text="*Additional Hours Notes (i.e. BDD revisions and special considerations on testing)" Style="{StaticResource SectionHeader}" />
+                                    <TextBlock Text="General Notes" Style="{StaticResource SectionHeader}" />
                                     <TextBox x:Name="BaAdjustedHrsCommentTextBox" AcceptsReturn="True" TextWrapping="Wrap"
                                              Height="80" Padding="8,6" FontSize="12"
                                              MaxLength="4000"
